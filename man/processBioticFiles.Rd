@@ -40,6 +40,8 @@ A wrapper for \code{\link{processBioticFile}} allowing processing multiple files
 }
 \seealso{
 Other Biotic functions:
+\code{\link[=drop_spd_duplicates]{drop_spd_duplicates()}},
+\code{\link[=match_spd_biotic]{match_spd_biotic()}},
 \code{\link[=prepareCruiseSeriesList]{prepareCruiseSeriesList()}},
 \code{\link[=prepareGearList]{prepareGearList()}},
 \code{\link[=prepareTaxaList]{prepareTaxaList()}},

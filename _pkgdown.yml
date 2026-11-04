@@ -46,6 +46,8 @@ reference:
   - processBioticFile
   - processBioticFiles
   - print.bioticProcData
+  - match_spd_biotic
+  - drop_spd_duplicates
 
 - title: Other functions
   desc: >

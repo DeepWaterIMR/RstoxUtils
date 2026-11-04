@@ -15,6 +15,8 @@ Uses the updated IMR reference API. See BioticExplorerServer for full documentat
 }
 \seealso{
 Other Biotic functions:
+\code{\link[=drop_spd_duplicates]{drop_spd_duplicates()}},
+\code{\link[=match_spd_biotic]{match_spd_biotic()}},
 \code{\link[=prepareCruiseSeriesList]{prepareCruiseSeriesList()}},
 \code{\link[=prepareTaxaList]{prepareTaxaList()}},
 \code{\link[=print.bioticProcData]{print.bioticProcData()}},

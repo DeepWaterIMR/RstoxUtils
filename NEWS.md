@@ -1,3 +1,7 @@
+# RstoxUtils 0.5.2
+
+2026-11-04 New `match_spd_biotic()` and `drop_spd_duplicates()` find and remove legacy SPD hauls that were later entered into Biotic under other serial numbers and cruise series (matched by position and start time), keeping the Biotic copy with the SPD cruise series. Ported from the redfish survey-index compilation.
+
 # RstoxUtils 0.5.0
 
 2026-05-19 Bug fixes, consistency checks and documentation improvement using Claude. RstoxUtils now sources the prepare* functions from [BioticExplorerServer](https://github.com/DeepWaterIMR/BioticExplorerServer). These changes may have broken some dependencies and hence a new major version number. 

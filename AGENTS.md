@@ -49,6 +49,7 @@ The package is organized into three functional areas, each with paired download/
 
 ### NMD Biotic XML Data
 - [R/processBiotic_functions.R](R/processBiotic_functions.R): Reads and flattens the hierarchical NMD Biotic XML format (via `RstoxData::readXmlFile`) into a list of joined data frames: `$mission`, `$fishstation`, `$catchsample`, `$individual`, `$agedetermination`, `$stnall` (station + catch), `$indall` (full join through to age data). `processBioticFile()` handles one file; `processBioticFiles()` loops over multiple files. Returns a `bioticProcData` S3 class with a custom `print` method.
+- [R/spd_duplicates.R](R/spd_duplicates.R): `match_spd_biotic()` matches legacy SPD hauls with Biotic (NMD) hauls by position (default ≤ 1 km) and start time (≤ 3 h) when both sources are combined; `drop_spd_duplicates()` drops the duplicated SPD cruises (or hauls), gives the Biotic copies the SPD cruise series, and stores a per-cruise summary in `attr(x, "spd_duplicates")`. Haul identifiers include the platform because cruise numbers are reused by vessels.
 
 ### Reference Data (Bundled Datasets)
 - `FDIRcodes` (`data/FDIRcodes.rda`): List of FDIR code tables — `$speciesCodes` (Norwegian/English/Latin/FAO/NS codes), `$gearCodes` (gear names and categories). This is the central lookup used throughout ERS and landings functions.
