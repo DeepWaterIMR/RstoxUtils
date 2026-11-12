@@ -1,3 +1,7 @@
+# RstoxUtils 0.5.3
+
+2026-11-12 `processBioticFile()` rounds the length unit conversion (`round(length * 100, 6)`) so floating-point error (0.57 * 100 = 56.999...) does not move lengths to the centimetre below when binned.
+
 # RstoxUtils 0.5.2
 
 2026-11-04 New `match_spd_biotic()` and `drop_spd_duplicates()` find and remove legacy SPD hauls that were later entered into Biotic under other serial numbers and cruise series (matched by position and start time), keeping the Biotic copy with the SPD cruise series. Ported from the redfish survey-index compilation.

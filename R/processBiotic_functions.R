@@ -104,9 +104,9 @@ processBioticFile <- function(file, lengthUnit = "cm", weightUnit = "g", removeE
   ### Length conversion
 
   if (lengthUnit == "cm") {
-    ind[, length := length*100]
+    ind[, length := round(length*100, 6)] # round away floating-point error (0.57 * 100 = 56.999...)
   } else if (lengthUnit == "mm") {
-    ind[, length := length*1000]
+    ind[, length := round(length*1000, 6)] # round away floating-point error (0.57 * 100 = 56.999...)
   }
 
   ### Weight conversion
