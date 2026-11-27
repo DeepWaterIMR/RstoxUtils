@@ -113,6 +113,16 @@ downloadLandings <- function(species, years = NULL, returned_data = "both", sepa
     }
   })
 
-  # Return
-  do.call(Map, c(f = rbind, out, fill = TRUE))
+  # Return. Years that failed returned NULL above and are dropped here, so one failed
+  # year does not empty the result.
+  out <- Filter(Negate(is.null), out)
+  if(length(out) == 0) return(NULL)
+
+  bind <- function(...) data.table::rbindlist(list(...), fill = TRUE)
+
+  if(returned_data == "summary") {
+    as.data.frame(do.call(bind, out))
+  } else {
+    do.call(Map, c(f = bind, out))
+  }
 }

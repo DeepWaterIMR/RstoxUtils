@@ -331,9 +331,9 @@ extractERS <- function(
         dplyr::rowwise() %>%
         dplyr::mutate(
           date = dateStart + (dateEnd - dateStart) / 2,
-          depth = mean(abs(.data$depthStart), abs(.data$depthEnd)),
-          lon = mean(.data$lonStart, .data$lonEnd),
-          lat = mean(.data$latStart, .data$latEnd)
+          depth = mean(c(abs(.data$depthStart), abs(.data$depthEnd))),
+          lon = mean(c(.data$lonStart, .data$lonEnd)),
+          lat = mean(c(.data$latStart, .data$latEnd))
         ) %>%
         dplyr::ungroup()
     }

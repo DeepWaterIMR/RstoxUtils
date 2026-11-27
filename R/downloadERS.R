@@ -39,12 +39,14 @@ downloadERS <- function(
       format = "%a, %d %b %Y %H:%M:%S", tz = "GMT"
     )
 
-    file_exists <- length(file_dir) > 0
+    # file_dir always has a value by now, so test the files found on disk instead.
+    existing_file <- grep(k, existing_files, value = TRUE)
+    file_exists <- length(existing_file) > 0
 
     if(file_exists) {
-      last_mod_disk <- file.info(grep(k, existing_files, value = TRUE))$mtime
+      last_mod_disk <- file.info(existing_file[1])$mtime
     } else {
-      last_mod_disk <- NA
+      last_mod_disk <- as.POSIXct(NA)
     }
 
     if(overwrite == "force") {
@@ -102,7 +104,7 @@ downloadERS <- function(
 
       response <- httr::HEAD(file_url)
 
-      if(length(last_mod_disk) == 0) {
+      if(!file_exists) {
 
         message("File not found from the disk. Downloading and writing.")
 
@@ -121,7 +123,7 @@ downloadERS <- function(
             file_dir = file_dir)
         })
 
-      } else if(last_mod_fdir > last_mod_disk | is.na(last_mod_disk)) {
+      } else if(isTRUE(last_mod_fdir > last_mod_disk)) {
 
         message("Updates found from the server. Downloading and overwriting.")
 

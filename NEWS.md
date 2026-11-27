@@ -1,3 +1,7 @@
+# RstoxUtils 0.5.4
+
+2026-11-27 Bug fixes found in the Fiskwise ecosystem review. `readSluttseddelXLS()` returned the factor level index as `sub_area`; it now returns the integer location code, as `downloadLandings()` does, so the pre-2005 and API series can be spliced by area. `extractERS(method = "average")` returned the start position and depth instead of the mean of start and end. `downloadERS()` failed with "differing number of rows" after the first year when files were missing from `dest`. `downloadLandings(returned_data = "summary")` returned a list of columns instead of a data frame, and one failed year emptied the whole result.
+
 # RstoxUtils 0.5.3
 
 2026-11-12 `processBioticFile()` rounds the length unit conversion (`round(length * 100, 6)`) so floating-point error (0.57 * 100 = 56.999...) does not move lengths to the centimetre below when binned.

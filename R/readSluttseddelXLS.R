@@ -62,7 +62,7 @@ guess_colname <- function(cols, df, candidates = coln_search_words) {
 #' @param dataDir Character vector defining the path to the folder where Excel files are located (typically "sluttseddel_xls_ferdige_År")
 #' @param years Integer vector defining the years to read. Files in later years tend to be a mess and this option avoids crashes. Use \code{NULL} to try opening all files.
 #' @param dropMissingMainArea Logical indicating whether catches with missing main area should be dropped.
-#' @return A data.frame with columns \code{year}, \code{month}, \code{main_area}, \code{sub_area}, \code{ices_area}, \code{gear_id}, \code{gear_category}, \code{gear}, and \code{weight} (and \code{species} when \code{species = NULL}).
+#' @return A data.frame with columns \code{year}, \code{month}, \code{main_area}, \code{sub_area} (integer location code within \code{main_area}, as in \code{\link{downloadLandings}}), \code{ices_area}, \code{gear_id}, \code{gear_category}, \code{gear}, and \code{weight} (and \code{species} when \code{species = NULL}).
 #' @importFrom utils data
 #' @importFrom dplyr left_join recode
 #' @importFrom stats setNames
@@ -198,8 +198,10 @@ readSluttseddelXLS <- function(species, dataDir, years = 1977:2022, dropMissingM
 
   dt <- do.call(rbind, x)
 
-  dt$sub_area <- factor(as.numeric(as.character(dt$sub_area)), levels = sort(unique(as.numeric(as.character(dt$sub_area)))))
-  dt$sub_area <- factor(ifelse(is.na(dt$sub_area) | dt$sub_area == 0, NA, paste(as.character(dt$main_area), as.character(dt$sub_area), sep = "-")))
+  # Location (lokalitet) code within main_area, as integer like downloadLandings(); 0 means missing.
+  # Converting via character keeps the code itself, not a factor level index.
+  dt$sub_area <- suppressWarnings(as.integer(as.character(dt$sub_area)))
+  dt$sub_area[dt$sub_area %in% 0L] <- NA_integer_
 
   dt$ices_area <- factor(dt$ices_area, levels = sort(unique(dt$ices_area)))
 
