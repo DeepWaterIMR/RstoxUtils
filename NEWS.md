@@ -1,3 +1,7 @@
+# RstoxUtils 0.6.0
+
+2026-11-30 Minor release collecting the 0.5.4 bug fixes from the Fiskwise ecosystem review and the 0.5.5 version-hook update.
+
 # RstoxUtils 0.5.4
 
 2026-11-27 Bug fixes found in the Fiskwise ecosystem review. `readSluttseddelXLS()` returned the factor level index as `sub_area`; it now returns the integer location code, as `downloadLandings()` does, so the pre-2005 and API series can be spliced by area. `extractERS(method = "average")` returned the start position and depth instead of the mean of start and end. `downloadERS()` failed with "differing number of rows" after the first year when files were missing from `dest`. `downloadLandings(returned_data = "summary")` returned a list of columns instead of a data frame, and one failed year emptied the whole result.
