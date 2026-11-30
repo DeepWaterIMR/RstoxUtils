@@ -6,6 +6,8 @@
 #' @details Please note that this function downloads large amounts of data and places then as zip files in the folder defined by \code{dest}. Use the  \code{\link{extractERS}} to extract information from the downloaded files.
 #' @return Returns a data frame showing which files were modified. Downloads data into folder specified by the \code{dest} argument.
 #' @family ERS functions
+#' @section AI assistance:
+#' Edited by Claude Opus 5.5 (Anthropic), 2026-11-27; not reviewed in full by an AI model.
 #' @author Mikko Vihtakari
 #' @export
 

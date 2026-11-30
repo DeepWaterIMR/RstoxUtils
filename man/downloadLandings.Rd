@@ -26,6 +26,11 @@ Depends on \code{returned_data}: a list of sales note data frames when \code{"sa
 \description{
 The function downloads sales note/landings ("sluttseddel") data from IMR database. Requires access to the intranet.
 }
+\section{AI assistance}{
+
+Edited by Claude Opus 5.5 (Anthropic), 2026-11-27 and 2026-11-30; not reviewed in full by an AI model.
+}
+
 \examples{
 \dontrun{
 downloadLandings("brugde") # Basking shark, all years

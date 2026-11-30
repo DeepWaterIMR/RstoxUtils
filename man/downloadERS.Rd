@@ -29,6 +29,11 @@ Download Electronic Reporting System (ERS) catch data into a folder from the \hr
 \details{
 Please note that this function downloads large amounts of data and places then as zip files in the folder defined by \code{dest}. Use the  \code{\link{extractERS}} to extract information from the downloaded files.
 }
+\section{AI assistance}{
+
+Edited by Claude Opus 5.5 (Anthropic), 2026-11-27; not reviewed in full by an AI model.
+}
+
 \seealso{
 Other ERS functions:
 \code{\link[=extractERS]{extractERS()}},

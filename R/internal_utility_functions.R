@@ -80,3 +80,13 @@ quiet <- function(x) {
   invisible(force(x))
 }
 
+
+
+#' @title FDIR code lists bundled with the package
+#' @description Returns \code{\link{FDIRcodes}} from the package itself. Package functions use
+#'   this instead of the bare name, which resolves only when the package is attached.
+#' @return The \code{FDIRcodes} list (\code{speciesCodes} and \code{gearCodes}).
+#' @keywords internal
+fdir_codes <- function() {
+  RstoxUtils::FDIRcodes
+}

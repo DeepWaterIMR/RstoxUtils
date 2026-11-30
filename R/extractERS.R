@@ -22,7 +22,7 @@
 #' \item \code{"date"} date and time of the fishing event acquired based on the \code{method} argument.
 #' \item \code{"lon"} longitude coordinate for the fishing event in decimal degrees acquired based on the \code{method} argument.
 #' \item \code{"lat"} latitude coordinate for the fishing event in decimal degrees acquired based on the \code{method} argument.
-#' \item \code{"depth"} reported fishing depth in meters acquired based on the \code{method} argument.
+#' \item \code{"depth"} reported sea depth in meters acquired based on the \code{method} argument. \code{NA} where FDIR reports no depth: its files write 0 for a missing depth, and the open files from 2024 onward (as published in 2026) contain no depths at all.
 #' \item \code{"gear"} gear name translated from \code{gearId} based on \code{\link{FDIRcodes}$gearCodes}.
 #' \item \code{"gearGroup"} reported gear group according to the Norwegian Directorate of Fisheries.
 #' \item \code{"gearCategory"} gear category translated from \code{gearId} based on \code{\link{FDIRcodes}$gearCodes}.
@@ -41,6 +41,8 @@
 #'
 #' If \code{translate_header = FALSE}, the data are returned without filtering or modifications with the Norwegian column names.
 #' @family ERS functions
+#' @section AI assistance:
+#' Edited by Claude Opus 5.5 (Anthropic), 2026-11-27 and 2026-11-30; not reviewed in full by an AI model.
 #' @author Mikko Vihtakari (Institute of Marine Research)
 #' @export
 
@@ -59,8 +61,8 @@ extractERS <- function(
 ) {
   ## Load species list ####
 
-  splist <- FDIRcodes$speciesCodes %>% stats::na.omit()
-  gearlist <- FDIRcodes$gearCodes
+  splist <- fdir_codes()$speciesCodes %>% stats::na.omit()
+  gearlist <- fdir_codes()$gearCodes
 
   ## Checks
 
@@ -255,6 +257,16 @@ extractERS <- function(
     if (nrow(x) == 0) {
       return(x)
     }
+
+    # Sea depth. FDIR writes 0 where no depth was reported, and its recent open files (2024
+    # onward, as published in 2026) report no depth at all. A sea depth of 0 m is not a valid
+    # fishing depth, so 0 becomes NA.
+    if (all(x$depthStart %in% c(0, NA)) && all(x$depthEnd %in% c(0, NA))) {
+      warning("The ERS file for ", fileyear, " reports no sea depth (all values 0 or missing); ",
+              "depth is NA.", call. = FALSE)
+    }
+    x <- x %>%
+      dplyr::mutate(dplyr::across(c("depthStart", "depthEnd"), ~ dplyr::na_if(.x, 0)))
 
     # Column classes and values
 

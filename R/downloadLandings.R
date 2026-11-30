@@ -5,6 +5,8 @@
 #' @param returned_data character argument specifying what type of data should be returned. Use \code{"sales notes"} to return the original sales note data from the server, \code{"summary"} to only return summarized catches, or \code{"both"} to return both sales notes and summarized catches in a list.
 #' @param separate logical indicating whether years should be downloaded as separate API calls or as one call. Setting this to \code{FALSE} can save time, but lead to unexpected behavior because the download sometimes gets truncated for large datasets. Only relevant when the \code{years} argument contains multiple years.
 #' @return Depends on \code{returned_data}: a list of sales note data frames when \code{"sales notes"}; a data.frame with columns \code{year}, \code{date}, \code{month}, \code{gear_id}, \code{vessel_length}, \code{main_area}, \code{sub_area}, \code{nation}, \code{weight} when \code{"summary"}; or a list containing both when \code{"both"} (default).
+#' @section AI assistance:
+#' Edited by Claude Opus 5.5 (Anthropic), 2026-11-27 and 2026-11-30; not reviewed in full by an AI model.
 #' @author Mikko Vihtakari
 #' @family Landings functions
 #' @examples \dontrun{
@@ -18,7 +20,7 @@ downloadLandings <- function(species, years = NULL, returned_data = "both", sepa
 
   ## Set up variables
 
-  splist <- as.data.frame(FDIRcodes$speciesCodes)
+  splist <- as.data.frame(fdir_codes()$speciesCodes)
   dest <- tempfile(fileext = ".xml")
   APIpath <- "http://tomcat7.imr.no:8080/apis/nmdapi/landing/v2?version=2.0&type=search"
 

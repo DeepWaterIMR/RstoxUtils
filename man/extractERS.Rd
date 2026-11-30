@@ -43,7 +43,7 @@ If \code{translate_header = TRUE}, a data.table containing following columns:
 \item \code{"date"} date and time of the fishing event acquired based on the \code{method} argument.
 \item \code{"lon"} longitude coordinate for the fishing event in decimal degrees acquired based on the \code{method} argument.
 \item \code{"lat"} latitude coordinate for the fishing event in decimal degrees acquired based on the \code{method} argument.
-\item \code{"depth"} reported fishing depth in meters acquired based on the \code{method} argument.
+\item \code{"depth"} reported sea depth in meters acquired based on the \code{method} argument. \code{NA} where FDIR reports no depth: its files write 0 for a missing depth, and the open files from 2024 onward (as published in 2026) contain no depths at all.
 \item \code{"gear"} gear name translated from \code{gearId} based on \code{\link{FDIRcodes}$gearCodes}.
 \item \code{"gearGroup"} reported gear group according to the Norwegian Directorate of Fisheries.
 \item \code{"gearCategory"} gear category translated from \code{gearId} based on \code{\link{FDIRcodes}$gearCodes}.
@@ -68,6 +68,11 @@ Extracts information from detailed Norwegian fisheries logbook files downloaded 
 \details{
 This function extracts information from the Norwegian fisheries logbooks provided in the \code{.zip} format on the \href{https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-elektronisk-rapportering-ers}{Norwegian Directorate of Fisheries (FDIR) webpage}. Use the \code{\link{downloadERS}} function to download these data on your computer. Note that at the time of writing, FDIR only provided ERS data for > 15 m vessels due to unclarities in the Norwegian Privacy Act. If you want to access ERS data from smaller vessels, use the legacy function \code{\link{extractLogbook}}, which reads the confidential ERS data on IMR servers.
 }
+\section{AI assistance}{
+
+Edited by Claude Opus 5.5 (Anthropic), 2026-11-27 and 2026-11-30; not reviewed in full by an AI model.
+}
+
 \seealso{
 Other ERS functions:
 \code{\link[=downloadERS]{downloadERS()}},

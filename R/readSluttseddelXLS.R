@@ -67,6 +67,8 @@ guess_colname <- function(cols, df, candidates = coln_search_words) {
 #' @importFrom dplyr left_join recode
 #' @importFrom stats setNames
 #' @family Landings functions
+#' @section AI assistance:
+#' Edited by Claude Opus 5.5 (Anthropic), 2026-11-27 and 2026-11-30; not reviewed in full by an AI model.
 #' @export
 
 # dataDir = "~/ownCloud/Workstuff/Data/Landings data/sluttseddel_xls_ferdige_År/"; species = "Snabeluer"; dropMissingMainArea = TRUE; years = 1977:2022
@@ -212,7 +214,7 @@ readSluttseddelXLS <- function(species, dataDir, years = 1977:2022, dropMissingM
 
   # dt$gear_id <- factor(as.numeric(dt$gear_id), levels = sort(unique(as.numeric(dt$gear_id))))
 
-  gear_list <- FDIRcodes$gearCodes
+  gear_list <- fdir_codes()$gearCodes
   names(gear_list)[names(gear_list) == "idGear"] <- "gear_id"
   names(gear_list)[names(gear_list) == "gearName"] <- "gear"
   names(gear_list)[names(gear_list) == "gearCategory"] <- "gear_category"

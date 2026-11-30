@@ -1,3 +1,7 @@
+# RstoxUtils 0.6.1
+
+2026-11-30 `downloadLandings()`, `extractERS()`, `extractLogbook()` and `readSluttseddelXLS()` failed with "object 'FDIRcodes' not found" when called as `RstoxUtils::f()` without attaching the package (#1); they now read the code lists through an internal accessor. `extractERS()` returns `NA` instead of 0 for a missing sea depth and warns when a file has no depths at all: FDIR's open ERS files from 2024 onward (as published in 2026) report depth 0 for every haul. First tests (testthat): no package function uses a bundled dataset as a free variable, and `downloadERS()` handles a new year in an empty folder with every `overwrite` mode (#2, fixed in 0.5.4).
+
 # RstoxUtils 0.6.0
 
 2026-11-30 Minor release collecting the 0.5.4 bug fixes from the Fiskwise ecosystem review and the 0.5.5 version-hook update.

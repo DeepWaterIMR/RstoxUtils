@@ -31,6 +31,8 @@
 #' \item \code{"species"} reported catch species based on the \code{species}, \code{language} and \code{subspecies} arguments. Translated from the species ID (FANGSTART_NS or FANGSTART_FAO) based on \code{\link{FDIRcodes}$speciesCodes}.
 #' \item \code{"mass"} reported catch of the \code{species} in kilograms.
 #' }
+#' @section AI assistance:
+#' Edited by Claude Opus 5.5 (Anthropic), 2026-11-30; not reviewed in full by an AI model.
 #' @author Mikko Vihtakari (Institute of Marine Research)
 #' @import data.table
 #' @importFrom parallel mclapply
@@ -43,8 +45,8 @@ extractLogbook <- function(path, species, method = "start", language = "norwegia
 
   ## Load species list ####
 
-  splist <- data.table::as.data.table(FDIRcodes$speciesCodes)
-  gearlist <- data.table::as.data.table(FDIRcodes$gearCodes)
+  splist <- data.table::as.data.table(fdir_codes()$speciesCodes)
+  gearlist <- data.table::as.data.table(fdir_codes()$gearCodes)
 
   ## Checks
 

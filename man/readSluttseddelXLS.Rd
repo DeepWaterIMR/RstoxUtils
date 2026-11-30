@@ -26,6 +26,11 @@ A data.frame with columns \code{year}, \code{month}, \code{main_area}, \code{sub
 \description{
 Reads and compiles landing (sales note / sluttseddel) data from the annually compiled Excel files stored on the IMR server. Requires access to the IMR intranet and the Excel files to be in place.
 }
+\section{AI assistance}{
+
+Edited by Claude Opus 5.5 (Anthropic), 2026-11-27 and 2026-11-30; not reviewed in full by an AI model.
+}
+
 \seealso{
 Other Landings functions:
 \code{\link[=downloadLandings]{downloadLandings()}}

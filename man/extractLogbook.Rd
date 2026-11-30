@@ -59,6 +59,11 @@ Note that the structure of logbook files is not confidential and therefore this 
 
 There are many duplicate records in the logbook files on the server. This function removes these duplicates automatically, but the process takes time and is not very controlled. If you want to be sure about the data you include, copy the desired files to another folder (in a safe place) and run the function for that folder.
 }
+\section{AI assistance}{
+
+Edited by Claude Opus 5.5 (Anthropic), 2026-11-30; not reviewed in full by an AI model.
+}
+
 \seealso{
 Other ERS functions:
 \code{\link[=downloadERS]{downloadERS()}},
